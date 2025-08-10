@@ -1,0 +1,71 @@
+/* Menggunakan font Inter sebagai default dari Google Fonts */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Latar belakang desktop abu-abu */
+}
+
+/* Style untuk dot indikator yang aktif pada carousel */
+.carousel-dot.active {
+    background-color: #fff;
+}
+
+/* Menyembunyikan scrollbar untuk estetika */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;  /* untuk Internet Explorer dan Edge */
+    scrollbar-width: none;  /* untuk Firefox */
+}
+
+/* ================================== */
+/* === GAYA UNTUK EFEK HOVER/BLUR === */
+/* ================================== */
+
+/* Kontainer untuk setiap item di carousel & produk unggulan */
+.carousel-item, .product-link {
+    position: relative; /* Penting untuk posisi overlay */
+    display: block;
+    cursor: pointer;
+    overflow: hidden; /* Memastikan overlay tidak keluar dari batas */
+}
+
+/* Gambar di dalam carousel & produk unggulan */
+.carousel-image {
+    transition: filter 0.3s ease-in-out;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Kelas untuk menerapkan efek blur dan sedikit gelap */
+.carousel-image.blurred {
+    filter: blur(4px) brightness(0.6);
+}
+
+/* Lapisan (overlay) yang berisi teks deskripsi */
+.carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background-color: rgba(0,0,0,0.3); /* Latar belakang overlay sedikit gelap */
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none; /* Biarkan klik menembus saat tersembunyi */
+}
+
+/* Kelas untuk menampilkan overlay */
+.carousel-overlay.visible {
+    opacity: 1;
+    pointer-events: auto; /* Izinkan klik pada konten di dalamnya (misal: tombol) */
+}
